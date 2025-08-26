@@ -1,7 +1,12 @@
+"use client"; //the useapthname is dependent on client side rendering therefore we need to add this directive
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AiFillAlert } from "react-icons/ai";
 
 const NavBar = () => {
+  const currentPath = usePathname();
+
   const links = [
     { name: "DashBoard", path: "/dashbord" },
     { name: "Issues", path: "/issues" },
@@ -15,7 +20,9 @@ const NavBar = () => {
         {links.map((link) => (
           <Link
             key={link.path}
-            className="text-sky-200 hover:text-sky-500 transition-colors"
+            className={`${
+              link.path === currentPath ? "text-sky-200" : "text-zinc-300"
+            } hover:text-sky-400 transition-colors`}
             href={link.path}
           >
             {link.name}
